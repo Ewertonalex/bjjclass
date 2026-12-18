@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { beltMeta, beltOrder, categoryMeta, categoryOrder, techniques } from "../data/catalog";
 import { positionMeta } from "../data/positions";
+import { InstagramMark, PinMark, WhatsAppMark } from "./SocialMarks";
 import { studio } from "../data/studio";
 import { useSession } from "../context/Session";
 import { matchesQuery } from "../lib/filter";
@@ -198,47 +199,33 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="shell footer-grid">
+      <div className="shell footer-simple">
         <div className="footer-brand">
           <img src="/logo-checkmat.png?v=2" alt="Checkmat Altiplano" />
           <img src="/logo-studio.png?v=2" alt="Studio BJJ Class" />
         </div>
-        <div>
-          <p className="footer-kicker">Biblioteca gratuita</p>
-          <p>
-            Guarda, passagem, raspagem, finalização e escape num lugar só. As aulas continuam nos canais de quem as
-            gravou. O Studio organiza o estudo.
-          </p>
-          <a
-            className="footer-credit"
-            href="https://www.linkedin.com/in/ewertonalexander/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Produto criado por Ewerton Alexander
+        <nav className="footer-social" aria-label="Contato do Studio">
+          <a href={studio.instagram} target="_blank" rel="noreferrer" aria-label="Instagram do Studio">
+            <InstagramMark />
           </a>
-          <div className="footer-links">
-            <Link to="/estudio">Venha conhecer</Link>
-            <a href={studio.instagram} target="_blank" rel="noreferrer">
-              Instagram
-            </a>
-            <a href={studio.maps} target="_blank" rel="noreferrer">
-              Localização
-            </a>
-            <a href={studio.senseiInstagram} target="_blank" rel="noreferrer">
-              Sensei {studio.sensei}
-            </a>
-          </div>
-        </div>
-        <nav aria-label="Famílias">
-          <Link to="/posicoes">Posições</Link>
-          {categoryOrder.map((category) => (
-            <Link key={category} to={`/biblioteca?tipo=${category}`}>
-              {categoryMeta[category].label}
-            </Link>
-          ))}
+          <a href={studio.maps} target="_blank" rel="noreferrer" aria-label="Localização do Studio">
+            <PinMark />
+          </a>
+          <a href={studio.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp do Studio">
+            <WhatsAppMark />
+          </a>
         </nav>
       </div>
+      <p className="footer-credit-wrap">
+        <a
+          className="footer-credit"
+          href="https://www.linkedin.com/in/ewertonalexander/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Criado por Ewerton Alexander
+        </a>
+      </p>
     </footer>
   );
 }

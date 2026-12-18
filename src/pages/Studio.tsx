@@ -1,15 +1,6 @@
-import { studio } from "../data/studio";
 import { usePageTitle } from "../components/Chrome";
-
-function InstagramMark() {
-  return (
-    <svg className="ig-mark" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" strokeWidth="1.7" />
-      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.7" />
-      <circle cx="17.4" cy="6.6" r="1.05" fill="currentColor" />
-    </svg>
-  );
-}
+import { InstagramMark, WhatsAppMark } from "../components/SocialMarks";
+import { studio } from "../data/studio";
 
 export function Studio() {
   usePageTitle("O Studio");
@@ -44,10 +35,14 @@ export function Visit({ embedded = false }: { embedded?: boolean }) {
               Academia de jiu-jitsu no Altiplano Cabo Branco, em João Pessoa. A equipe é Checkmat. Esta página organiza
               o estudo de graça. O treino de verdade é no tatame.
             </p>
-            <div className="visit-links">
+            <div className="visit-links contact-row">
               <a className="ig-link" href={studio.instagram} target="_blank" rel="noreferrer">
                 <InstagramMark />
                 <span>{studio.instagramHandle}</span>
+              </a>
+              <a className="ig-link" href={studio.whatsapp} target="_blank" rel="noreferrer">
+                <WhatsAppMark />
+                <span>WhatsApp</span>
               </a>
             </div>
           </article>

@@ -11,6 +11,7 @@ export const studio = {
   google: "https://share.google/UpHHTNwXfDuGhyNp9",
   phoneDisplay: "(83) 99973-6362",
   phoneTel: "+5583999736362",
+  whatsapp: "https://wa.me/5583999736362",
   street: "Avenida João Cirilo da Silva, 161",
   neighborhood: "Altiplano Cabo Branco",
   city: "João Pessoa — PB, 58046-005",
