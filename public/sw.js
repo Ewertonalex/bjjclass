@@ -1,4 +1,4 @@
-const CACHE = "studio-bjj-v1";
+const CACHE = "studio-bjj-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

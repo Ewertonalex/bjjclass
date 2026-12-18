@@ -17,7 +17,7 @@ export function Visit({ embedded = false }: { embedded?: boolean }) {
       <div className="shell">
         <header className={embedded ? "band-head" : "page-head"}>
           <div>
-            <p className="kicker">Checkmat Altiplano · João Pessoa</p>
+            <p className="kicker">Altiplano Cabo Branco · João Pessoa</p>
             {embedded ? <h2>Venha conhecer.</h2> : <h1>Venha conhecer.</h1>}
             {!embedded ? (
               <p>
@@ -32,8 +32,8 @@ export function Visit({ embedded = false }: { embedded?: boolean }) {
             <p className="kicker">Sobre</p>
             <h3>{studio.name}</h3>
             <p>
-              Academia de jiu-jitsu no Altiplano Cabo Branco, em João Pessoa. A equipe é Checkmat. Esta página organiza
-              o estudo de graça. O treino de verdade é no tatame.
+              Academia de jiu-jitsu no Altiplano Cabo Branco, em João Pessoa. Esta página organiza o estudo de graça. O
+              treino de verdade é no tatame.
             </p>
             <div className="visit-links contact-row">
               <a className="ig-link" href={studio.instagram} target="_blank" rel="noreferrer">

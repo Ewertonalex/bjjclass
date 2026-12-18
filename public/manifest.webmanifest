@@ -1,7 +1,7 @@
 {
   "name": "Studio BJJ Class",
   "short_name": "BJJ Class",
-  "description": "Biblioteca gratuita de jiu-jitsu do Studio BJJ Class e Checkmat Altiplano.",
+  "description": "Biblioteca gratuita de jiu-jitsu do Studio BJJ Class.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

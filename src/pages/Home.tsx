@@ -37,7 +37,7 @@ export function Home() {
       <section className="hero">
         <div className="shell hero-grid">
           <div className="hero-copy">
-            <p className="kicker">Studio BJJ Class · Checkmat Altiplano · Gratuito</p>
+            <p className="kicker">Studio BJJ Class · Gratuito</p>
             <h1>
               Cada posição
               <br />

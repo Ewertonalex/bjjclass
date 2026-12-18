@@ -71,7 +71,6 @@ export function Header() {
     <header className={stuck ? "site-header is-stuck" : "site-header"}>
       <div className="shell header-bar">
         <Link to="/" className="brand" aria-label="Studio BJJ Class, início">
-          <img src="/logo-checkmat.png?v=2" alt="" />
           <img src="/logo-studio.png?v=2" alt="" />
         </Link>
 
@@ -201,7 +200,6 @@ export function Footer() {
     <footer className="site-footer">
       <div className="shell footer-simple">
         <div className="footer-brand">
-          <img src="/logo-checkmat.png?v=2" alt="Checkmat Altiplano" />
           <img src="/logo-studio.png?v=2" alt="Studio BJJ Class" />
         </div>
         <nav className="footer-social" aria-label="Contato do Studio">
@@ -246,7 +244,6 @@ export function Onboarding() {
     <div className="onboarding" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
       <div className="onboarding-card">
         <div className="onboarding-logos">
-          <img src="/logo-checkmat.png?v=2" alt="Checkmat Altiplano" />
           <img src="/logo-studio.png?v=2" alt="Studio BJJ Class" />
         </div>
         <p className="kicker">Antes de subir no tatame</p>
