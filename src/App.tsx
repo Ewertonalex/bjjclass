@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import { Footer, Header, Onboarding } from "./components/Chrome";
+import { InstallHint } from "./components/InstallHint";
 import { SessionProvider, useSession } from "./context/Session";
 import { Home } from "./pages/Home";
 import { Library } from "./pages/Library";
@@ -50,6 +51,7 @@ function Frame() {
         </Routes>
       </main>
       <Footer />
+      <InstallHint />
       <Onboarding />
     </div>
   );

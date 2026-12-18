@@ -68,17 +68,12 @@ export function Home() {
                 <dt>Faixas</dt>
                 <dd>05</dd>
               </div>
-              <div>
-                <dt>Mensalidade</dt>
-                <dd>R$ 0</dd>
-              </div>
             </dl>
           </div>
 
-          <div className="hero-side">
-            <div className="hero-mark">
-              <StudioMark />
-            </div>
+          <div className="hero-mark">
+            <StudioMark />
+          </div>
           <Link to={`/tecnica/${featured.id}`} className="feature">
             <p className="kicker">Em destaque</p>
             <div className="feature-media">
@@ -98,7 +93,6 @@ export function Home() {
               <em>{featured.cue}</em>
             </div>
           </Link>
-          </div>
         </div>
       </section>
 
@@ -273,7 +267,7 @@ export function Home() {
       <section className="closing">
         <div className="shell closing-box">
           <div>
-            <p className="kicker">Sem mensalidade</p>
+            <p className="kicker">No seu aparelho</p>
             <h2>Abre de novo amanhã. A faixa continua aqui.</h2>
           </div>
           <Link className="btn btn-primary" to="/biblioteca">
