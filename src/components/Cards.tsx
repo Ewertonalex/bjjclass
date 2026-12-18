@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { beltMeta, categoryMeta, kimonoLabel } from "../data/catalog";
+import { beltMeta, categoryMeta } from "../data/catalog";
 import { positionMeta } from "../data/positions";
 import { useSession } from "../context/Session";
 import type { Technique } from "../types";
@@ -37,20 +37,13 @@ export function Card({ technique }: { technique: Technique }) {
           <span className="card-play" aria-hidden="true">
             <i />
           </span>
+          <h3>{technique.title}</h3>
         </div>
         <div className="card-body">
-          <div className="card-meta">
-            <span>{positionMeta[technique.position].label}</span>
-            <span className="dot" />
-            <span>{category.label}</span>
-            <span className="dot" />
-            <span>{beltMeta[technique.minBelt].short}</span>
-            <span className="dot" />
-            <span>{kimonoLabel[technique.kimono]}</span>
-          </div>
-          <h3>{technique.title}</h3>
+          <p className="card-meta">
+            {positionMeta[technique.position].label} · {category.label} · {beltMeta[technique.minBelt].short}
+          </p>
           <p>{technique.cue}</p>
-          <p className="card-channel">{technique.channel}</p>
         </div>
       </Link>
       <button

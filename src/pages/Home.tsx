@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Row } from "../components/Cards";
+import { Row, Thumb } from "../components/Cards";
 import { StudioMark } from "../components/StudioMark";
 import { BeltCloth, usePageTitle } from "../components/Chrome";
 import { PositionMark } from "../components/PositionMark";
@@ -30,69 +30,34 @@ export function Home() {
   const trailBelt: Belt = session.belt === "todas" ? "branca" : session.belt;
   const trail = trails[trailBelt].map((id) => getTechnique(id)!);
   const studiedInTrail = trail.filter((item) => session.studied.includes(item.id)).length;
-  const greeting = session.name ? `${session.name.split(" ")[0]}, o tatame está aberto.` : "O tatame está aberto.";
+  const spotlight = recent[0] ?? featured;
+  const returning = Boolean(recent[0]);
 
   return (
     <>
-      <section className="hero">
-        <div className="shell hero-grid">
-          <div className="hero-copy">
-            <p className="kicker">Studio BJJ Class · Gratuito</p>
-            <h1>
-              Cada posição
-              <br />
-              tem um canto.
-            </h1>
-            <p className="lede">
-              {greeting} Guarda, passagem, raspagem, finalização e escape, com o vídeo na frente e o passo a passo do
-              lado. Escolhe a faixa e o resto se organiza.
+      <section className="billboard">
+        <Thumb id={spotlight.youtubeId} alt="" />
+        <div className="billboard-shade" />
+        <div className="shell billboard-layout">
+          <div className="billboard-copy">
+            <p className="kicker">
+              {returning ? "Continuar" : "Em destaque"} · {categoryMeta[spotlight.category].label} · {spotlight.duration}
             </p>
+            <h1>{spotlight.title}</h1>
+            <p className="lede">{spotlight.cue}</p>
             <div className="hero-actions">
-              <Link className="btn btn-primary" to="/biblioteca">
-                Abrir a biblioteca
+              <Link className="btn btn-primary" to={`/tecnica/${spotlight.id}`}>
+                <span className="btn-play" aria-hidden="true" />
+                Assistir
               </Link>
-              <Link className="btn btn-ghost" to="/perfil">
-                Ajustar minha faixa
+              <Link className="btn btn-ghost" to="/biblioteca">
+                Biblioteca
               </Link>
             </div>
-            <dl className="stats">
-              <div>
-                <dt>Aulas</dt>
-                <dd>{techniques.length}</dd>
-              </div>
-              <div>
-                <dt>Famílias</dt>
-                <dd>06</dd>
-              </div>
-              <div>
-                <dt>Faixas</dt>
-                <dd>05</dd>
-              </div>
-            </dl>
           </div>
-
-          <div className="hero-mark">
+          <div className="billboard-mark">
             <StudioMark />
           </div>
-          <Link to={`/tecnica/${featured.id}`} className="feature">
-            <p className="kicker">Em destaque</p>
-            <div className="feature-media">
-              <img
-                src={`https://i.ytimg.com/vi/${featured.youtubeId}/hqdefault.jpg`}
-                alt=""
-              />
-              <span className="card-play" aria-hidden="true">
-                <i />
-              </span>
-            </div>
-            <div className="feature-copy">
-              <span>
-                {categoryMeta[featured.category].label} · {featured.duration}
-              </span>
-              <strong>{featured.title}</strong>
-              <em>{featured.cue}</em>
-            </div>
-          </Link>
         </div>
       </section>
 
