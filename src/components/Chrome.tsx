@@ -83,6 +83,10 @@ export function Header() {
           <NavLink to="/estudio">O Studio</NavLink>
           <NavLink to="/perfil">Meu tatame</NavLink>
         </nav>
+        <nav className="phone-nav" aria-label="Atalhos">
+          <NavLink to="/estudio">O Studio</NavLink>
+          <NavLink to="/perfil">Meu tatame</NavLink>
+        </nav>
 
         <div className="search" ref={searchRef}>
           <form
